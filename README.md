@@ -1,9 +1,66 @@
-# Chandra Udyog Website
+# Chandra Udyog — Website & Fabrication Tools
 
-This repository is for Chandra Udyog's public website and small business automation tools. It is maintained by Prince Lodha.
+Public repository of **Chandra Udyog, Bhilai (Chhattisgarh)** — a structural
+steel fabrication and supply firm operating since 2014, maintained by
+**Prince Lodha** (partner).
 
-Chandra Udyog, Bhilai — structural steel fabrication and supply since 2014.
+- Website: https://chandraudyog-bhilai.netlify.app
+- Enquiries: chandraudyogbhilai@gmail.com
+- Works: Village Aklordih, Hathkhoj, Bhilai, Durg, Chhattisgarh 490026
+- Capacity: 800–1,000 MT/month of structural fabrication and dispatch
+- ISO 9001:2015
 
-Website: https://chandraudyog-bhilai.netlify.app
+## What is in this repository
 
-Enquiries: chandraudyogbhilai@gmail.com
+### `tools/steel_weight_calculator.py`
+
+A small, dependency-free Python tool for theoretical steel weights of the
+sections a fabrication shop handles every day:
+
+- plates
+- round bars
+- rectangular / square hollow sections (RHS/SHS)
+- circular hollow sections / pipes (CHS)
+- equal and unequal angles
+
+Examples:
+
+```bash
+python3 tools/steel_weight_calculator.py plate --length 6 --width 1500 --thickness 12
+python3 tools/steel_weight_calculator.py rhs --length 6 --height 100 --width 50 --thickness 4 --qty 20
+python3 tools/steel_weight_calculator.py chs --length 6 --diameter 114.3 --thickness 4
+python3 tools/steel_weight_calculator.py angle --length 6 --leg1 50 --leg2 50 --thickness 6
+```
+
+Run the tests:
+
+```bash
+python3 tools/test_steel_weight_calculator.py
+```
+
+Weights are theoretical (density 7,850 kg/m³, sharp-corner approximation
+where noted) and meant for estimation, material planning and dispatch
+checks. Always verify against the applicable standard and mill test
+certificate before billing.
+
+### `docs/`
+
+Working notes on fabrication documentation practice — dimension and paint
+inspection reports, packing lists and dispatch paperwork — written from
+real shop-floor use.
+
+## Roadmap
+
+- ISMB / ISMC / ISHB section table lookup (IS 808)
+- Packing-list and dispatch weight summary generator
+- Paint DFT record sheet generator
+- Hindi/English bilingual documentation templates for small fabrication shops
+
+## Contributing
+
+Issues and pull requests are welcome, especially corrections to section
+data and additional section types used in Indian structural fabrication.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
