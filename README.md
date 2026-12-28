@@ -43,6 +43,22 @@ where noted) and meant for estimation, material planning and dispatch
 checks. Always verify against the applicable standard and mill test
 certificate before billing.
 
+### `tools/packing_list_generator.py`
+
+Turns a simple CSV of fabricated items (mark, description, qty,
+unit_weight_kg, with optional length/width/height and remarks) into a
+checked packing list with line weights, total pieces and total dispatch
+weight in kg and tonnes, as Markdown or CSV:
+
+```
+python3 tools/packing_list_generator.py items.csv --title "Load 1"
+python3 tools/packing_list_generator.py items.csv --format csv -o packing.csv
+python3 tools/test_packing_list_generator.py
+```
+
+Weights are taken as supplied in the input; verify unit weights against
+the drawing or weighbridge slip before dispatch or billing.
+
 ### `docs/`
 
 Working notes on fabrication documentation practice — dimension and paint
@@ -52,7 +68,6 @@ real shop-floor use.
 ## Roadmap
 
 - ISMB / ISMC / ISHB section table lookup (IS 808)
-- Packing-list and dispatch weight summary generator
 - Paint DFT record sheet generator
 - Hindi/English bilingual documentation templates for small fabrication shops
 
